@@ -1,0 +1,12 @@
+{
+  "appId": "app.pickup.recorder",
+  "appName": "Pickup",
+  "webDir": "www",
+  "backgroundColor": "#f6f5ee",
+  "ios": {
+    "backgroundColor": "#f6f5ee"
+  },
+  "android": {
+    "backgroundColor": "#f6f5ee"
+  }
+}

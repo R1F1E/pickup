@@ -1,0 +1,20 @@
+{
+  "name": "pickup",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pickup portrait voice recorder",
+  "scripts": {
+    "stage": "node scripts/stage-web.mjs",
+    "sync": "node scripts/stage-web.mjs && cap sync",
+    "sync:ios": "node scripts/stage-web.mjs && cap sync ios",
+    "sync:android": "node scripts/stage-web.mjs && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/core": "9.1.0",
+    "@capacitor/ios": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0"
+  }
+}

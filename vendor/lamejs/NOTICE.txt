@@ -1,0 +1,3 @@
+MP3 export uses the unmodified lamejs 1.2.1 browser bundle.
+Source: https://github.com/zhuker/lamejs
+LAME encoder: https://lame.sourceforge.io/
