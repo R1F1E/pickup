@@ -3,12 +3,33 @@ const exportRate = 44100;
 const exportDialog = document.querySelector('#exportDialog');
 const exportState = document.querySelector('#exportState');
 const exportFile = document.querySelector('#exportFile');
+const exportStart = document.querySelector('#exportStart');
+const exportEnd = document.querySelector('#exportEnd');
 let exportVersion = 0;
 let mp3Library;
 
+function lastExportBar() {
+  return Math.max(1, end() - 1);
+}
+
 function openExport() {
+  const last = lastExportBar();
+  exportStart.value = 1;
+  exportEnd.value = last;
   exportState.textContent = '';
   exportDialog.showModal();
+}
+
+function chosenRange() {
+  let startBar = Math.round(Number(exportStart.value));
+  let endBar = Math.round(Number(exportEnd.value));
+  if (!Number.isFinite(startBar) || startBar < 1) startBar = 1;
+  if (!Number.isFinite(endBar)) endBar = startBar;
+  endBar = Math.max(startBar, endBar);
+  exportStart.value = startBar;
+  exportEnd.value = endBar;
+  const bar = barMs() / 1000;
+  return {startBar, endBar, start: (startBar - 1) * bar, end: endBar * bar};
 }
 
 function loadMp3Library() {
@@ -28,27 +49,50 @@ function loadMp3Library() {
   return mp3Library;
 }
 
-async function exportMix(project, check) {
-  const clips = project.tracks.flat();
+function mixLevel(project, index) {
+  const value = project.trackVolumes?.[index];
+  const percent = Number.isFinite(value) ? value : 100;
+  return Math.min(1, Math.max(0, percent / 100));
+}
+
+async function exportMix(project, check, range) {
+  const clips = [];
+  project.tracks.forEach((lane, track) => {
+    for (const clip of lane) clips.push({clip, track});
+  });
   if (!clips.length) throw new Error('请先录制一个片段。');
   const decoded = [];
   const decoder = new OfflineAudioContext(2, 1, exportRate);
-  let frames = 0;
-  for (const clip of clips) {
+  let frames = Math.max(1, Math.round((range.end - range.start) * exportRate));
+  let used = false;
+  for (const {clip, track} of clips) {
+    const clipStartSec = (clip.at - 1) * 2;
+    const clipDur = clip.len * 2;
+    const from = Math.max(clipStartSec, range.start);
+    const to = Math.min(clipStartSec + clipDur, range.end);
+    if (to - from <= 0.001) continue;
     const blob = clip.audio && await audioStore('get', clip.audio);
     if (!blob) throw new Error('片段缺少录音文件，无法导出完整工程。');
     const buffer = await decoder.decodeAudioData(await blob.arrayBuffer());
     check();
-    const offset = Math.round((clip.at - 1) * 2 * exportRate);
-    frames = Math.max(frames, offset + buffer.length);
-    decoded.push({buffer, offset});
+    const offset = Math.round((from - range.start) * exportRate);
+    const skip = Math.round(((clip.skip || 0) * 2 + (from - clipStartSec)) * exportRate);
+    const length = Math.min(Math.max(1, Math.round((to - from) * exportRate)), Math.max(0, buffer.length - skip));
+    if (!length) continue;
+    used = true;
+    frames = Math.max(frames, offset + length);
+    decoded.push({buffer, offset, skip, length, track});
   }
+  if (!used) throw new Error('这个小节范围里没有录音。');
   const context = new OfflineAudioContext(2, frames, exportRate);
-  for (const {buffer, offset} of decoded) {
+  for (const {buffer, offset, skip, length, track} of decoded) {
     const source = context.createBufferSource();
+    const gain = context.createGain();
     source.buffer = buffer;
-    source.connect(context.destination);
-    source.start(offset / exportRate);
+    gain.gain.value = mixLevel(project, track);
+    source.connect(gain);
+    gain.connect(context.destination);
+    source.start(offset / exportRate, skip / exportRate, length / exportRate);
   }
   return context.startRendering();
 }
@@ -121,7 +165,7 @@ for (const button of formatButtons) {
     formatButtons.forEach(b => b.disabled = true);
     exportState.textContent = '正在混音…';
     try {
-      const mix = await exportMix(project, check);
+      const mix = await exportMix(project, check, chosenRange());
       check();
       const format = button.dataset.format;
       const blob = await encodeMix(mix, format, check);

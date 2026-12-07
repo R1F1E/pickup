@@ -1,7 +1,7 @@
 {
   "name": "pickup",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.5",
   "description": "Pickup portrait voice recorder",
   "scripts": {
     "stage": "node scripts/stage-web.mjs",

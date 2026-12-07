@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f5ee"><link rel="icon" href="pickup-mark.svg" type="image/svg+xml"><title>Pickup</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#dfdfd9;color:#232521;font:16px Inter,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(100%,450px);margin:auto;height:100dvh;background:#f6f5ee;display:flex;flex-direction:column;position:relative;overflow:hidden}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:24px;border-bottom:1px solid #caccc2}strong{font-size:23px;letter-spacing:-1px}button,select{font:inherit;color:inherit;background:#e7e8df;border:0;border-radius:24px;padding:11px 16px;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #596ac8}section{padding:24px;overflow:auto;flex:1}small,label{font-size:13px;color:#606559}h1{font-size:40px;letter-spacing:-2px;margin:12px 0}output{font:clamp(48px,15vw,72px)/1.2 ui-monospace,monospace;letter-spacing:-6px}.dial{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);text-align:center}.record{background:#f04736;color:white;border:7px solid #f6f5ee;box-shadow:0 0 0 1px #b9bcb0;border-radius:100%;width:124px;height:124px;font-size:24px;font-weight:700}.dial p{color:#5f635a;font-size:14px}.meter{display:flex;align-items:center;gap:3px;height:76px;margin:24px 0}.meter i,.clip i{background:currentColor;flex:1;min-width:1px;border-radius:2px}footer{padding:18px 24px max(24px,env(safe-area-inset-bottom));border-top:1px solid #caccc2}.mini{width:68px;height:68px;border-width:4px;font-size:15px}.grid{overflow:auto;max-height:48dvh;margin:18px -24px;background:#eeefe6}.sheet{position:relative;min-width:100%}.ruler,.lane{display:flex;border-bottom:1px solid #cccec3}.ruler button{width:54px;flex:none;background:transparent;border-radius:0;font:15px monospace}.ruler .on{background:#2c3029;color:white}.lane{position:relative;height:80px;background:repeating-linear-gradient(to right,transparent 0 53px,#d5d8cd 53px 54px)}.clip{position:absolute;top:9px;height:62px;padding:7px;background:#bfd18d;border-radius:7px;overflow:hidden;text-align:left;font-size:12px}.clip span{display:flex;align-items:center;gap:2px;height:26px}.lane:nth-child(odd) .clip{background:#c6bce8}.line{position:absolute;top:40px;bottom:0;width:2px;background:#242722;pointer-events:none}.project{display:block;width:100%;text-align:left;margin:10px 0;border-radius:10px}.active{background:#c3d490}select{max-width:56%}
-.sheet{--head:76px}.ruler:before,.track-head{position:sticky;left:0;z-index:2;flex:0 0 var(--head);background:#e7e8df;border-right:1px solid #c6c9bd}.ruler:before{content:"轨道";display:grid;place-items:center;font-size:12px}.track-head{border-radius:0;padding:6px;font-weight:650}.track-head span{display:block;font-size:12px;margin-top:4px}.focus-track{background-color:#e1e7d8}.focus-track .track-head{background:#344534;color:white}.live-track{background-color:#f6ddd7}.live-track .track-head{background:#a93126;color:white}.lane{background-position:var(--head) 0}.sheet .clip,.sheet .line{margin-left:var(--head)}.live-label{color:#a93126;font-weight:700}
+.sheet{--head:76px}.ruler:before,.track-head{position:sticky;left:0;z-index:2;flex:0 0 var(--head);background:#e7e8df;border-right:1px solid #c6c9bd}.ruler:before{content:none}.ruler button.ruler-add{position:sticky;left:0;z-index:3;flex:0 0 var(--head);width:var(--head);height:auto;padding:2px;border-radius:0;background:#e7e8df;border-right:1px solid #c6c9bd;font-size:11px;font-weight:750;line-height:1.15}.ruler-add span{display:block;font-size:16px}.track-head{border-radius:0;padding:6px;font-weight:650}.track-head span{display:block;font-size:12px;margin-top:4px}.focus-track{background-color:#e1e7d8}.focus-track .track-head{background:#344534;color:white}.live-track{background-color:#f6ddd7}.live-track .track-head{background:#a93126;color:white}.lane{background-position:var(--head) 0}.sheet .clip,.sheet .line{margin-left:var(--head)}.live-label{color:#a93126;font-weight:700}
 #live{background:#a93126;color:white;padding:0;min-width:2px}#live span{height:100%}.clip span{gap:0}.clip i{min-width:0}.mini{white-space:nowrap;padding:0}
 dialog{width:min(340px,90vw);background:#f6f5ee;color:#232521;border:0;border-radius:20px;padding:24px}dialog::backdrop{background:#20231f70}dialog h2{margin:0 0 18px}dialog input{width:100%;margin:6px 0 12px;font:32px ui-monospace,monospace;padding:10px;border:1px solid #adb1a6;border-radius:8px}#tap{width:100%;height:64px;font-weight:650}#tap:active{background:#bfd18d}dialog .row{margin-top:18px}#tempo{font-size:14px;font-weight:700}#tempoForm p{min-height:1.4em;font-size:13px}
 .line{background:#ab3326;z-index:1}.line:before{content:"";position:absolute;left:-4px;top:-5px;width:10px;height:8px;background:inherit;clip-path:polygon(0 0,100% 0,100% 40%,50% 100%,0 40%)}
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding-inline:4px;gap:clamp(4px,2vw,12px);--key-size:clamp(48px,14vw,54px)}
 .transport{display:flex;justify-self:end;gap:4px}
 .transport button,#metro{display:grid;place-items:center;width:var(--key-size);height:var(--key-size);padding:0;border-radius:50%}
-#metro{justify-self:start}#metro svg{width:24px;height:24px}.play-icon{width:19px;height:21px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.pause-icon{width:18px;height:20px;border-inline:5px solid}.stop-icon{width:18px;height:18px;background:currentColor;border-radius:2px}.mini{font-size:23px}
+#metro{justify-self:start;transition:transform 100ms ease}#metro svg{width:24px;height:24px}#metro.pulse{animation:metroBeat .14s ease-out}@keyframes metroBeat{0%{background:#fff;color:#000;box-shadow:0 0 0 5px #fff,0 0 28px 8px #ffe14a}100%{}}.play-icon{width:19px;height:21px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.pause-icon{width:18px;height:20px;border-inline:5px solid}.stop-icon{width:18px;height:18px;background:currentColor;border-radius:2px}.mini{font-size:23px}
 .stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:8px;margin:8px 0 14px}.stepper button{height:52px;padding:0;font-size:28px}.stepper input{text-align:center;margin:0;appearance:textfield}.stepper input::-webkit-inner-spin-button{appearance:none}#signature{font-size:14px;font-weight:700;max-width:none}#rename{font:inherit;letter-spacing:inherit;background:transparent;padding:0;text-align:left;overflow-wrap:anywhere}#nameValue{font:inherit}button.project{overflow-wrap:anywhere}
 #tempo,#signature{appearance:none;-webkit-appearance:none;height:40px;vertical-align:middle;padding:0 32px 0 15px;line-height:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%235f635a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:12px 12px;background-repeat:no-repeat;background-position:right 12px center}
 
@@ -28,12 +28,19 @@ h1{font-size:clamp(30px,8vw,40px);line-height:1.15;margin:18px 0}
 [data-recording="true"] .dial .record{animation:record-ring 1.8s ease-in-out infinite}
 @keyframes record-ring{50%{box-shadow:0 0 0 1px #efa79b,0 0 0 11px #f5dfd8,0 0 0 13px #f2e8e0}}
 .sheet{--head:66px}.ruler button{height:44px;font:600 12px ui-monospace,monospace}.line{top:44px;left:0}
-.grid{border-block:1px solid #d0d4c8}.track-head{font-size:14px}.track-head span{font-size:10px}.clip{padding:0;display:flex;align-items:center;border:1px solid #20251b1a}
-.clip canvas{width:100%;height:72%;display:block}.clip.is-selected{outline:2px solid #394735;outline-offset:-2px}
+.grid{border-block:1px solid #d0d4c8}.track-head{position:relative;display:flex;align-items:stretch;padding:0;font-size:14px;overflow:visible}.track-title{width:100%;height:100%;background:transparent;border-radius:0;padding:6px;font-weight:650;text-align:left;color:inherit}.track-title b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.track-title span{font-size:10px}.track-trash{position:absolute;z-index:4;top:4px;right:2px;width:40px;height:40px;padding:0;border-radius:50%;background:#242722;color:#fff;display:grid;place-items:center}.track-trash svg{width:22px;height:22px;display:block}.track-title.armed b{text-decoration:underline;text-underline-offset:2px}.track-title.armed em{display:block;font-size:10px;font-style:normal;font-weight:650}.track-tools{flex-wrap:wrap}.track-tools label{display:flex;align-items:center;gap:6px;color:#606559}.track-tools input[type=range]{width:88px;accent-color:#344534}.track-tools output{min-width:2.4ch;font-variant-numeric:tabular-nums;color:#232521}.clip{padding:0;display:flex;align-items:center;border:1px solid #20251b1a}
+.clip canvas{width:auto;height:80%;max-width:none;display:block;pointer-events:none}.clip.is-selected{outline:2px solid #394735;outline-offset:-2px}
+.clip-trash{position:absolute;z-index:4;top:2px;width:26px;height:26px;padding:0;border-radius:50%;background:#242722;color:#fff;display:grid;place-items:center}.sheet .clip-trash,.sheet .clip-edge{margin-left:var(--head)}.clip-trash svg{width:14px;height:14px;display:block}
+.clip-edge{position:absolute;z-index:3;top:9px;width:18px;height:62px;padding:0;border-radius:6px;background:transparent;touch-action:none}.clip-edge:before{content:"";position:absolute;top:10px;bottom:10px;width:4px;border-radius:2px;background:#242722}.clip-edge.left:before{left:3px}.clip-edge.right:before{right:3px}.clip.is-selected{touch-action:none}
+.arrange{display:flex;align-items:stretch;margin:8px -24px 0;max-height:48dvh;background:#eeefe6;border-block:1px solid #d0d4c8}.gutter,.rail{flex:none;max-height:48dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:#e7e8df}.gutter{width:max-content;min-width:var(--head);max-width:46vw;border-right:1px solid #c6c9bd}.gutter::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}.arrange .grid{margin:0;border:0;max-height:48dvh}.gutter .ruler-add{width:100%;height:44px;min-height:44px;padding:2px;border:0;border-radius:0;border-bottom:1px solid #cccec3;background:#e7e8df;font-size:11px;font-weight:750;line-height:1.1}.rail-top{height:44px;border-bottom:1px solid #cccec3}.gutter .track-head{display:flex;align-items:center;justify-content:flex-start;gap:4px;width:max-content;min-width:100%;height:80px;padding-right:4px;border-bottom:1px solid #cccec3}.gutter .track-title{width:auto;flex:0 1 auto;max-width:8.5em;height:auto}.gutter .track-head.focus{background:#344534;color:#fff}.gutter .track-head.live{background:#a93126;color:#fff}.track-trash{position:static;flex:none;width:36px;height:36px;margin:0}.arrange .sheet .clip,.arrange .sheet .line,.arrange .sheet .clip-trash,.arrange .sheet .clip-edge{margin-left:0}.arrange .lane{background-position:0 0}
+.project-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}.project-bar #rename{font-size:clamp(22px,6vw,30px);font-weight:750;letter-spacing:-1px;background:transparent;padding:0;text-align:left;min-width:0}.project-meter{display:flex;align-items:center;gap:6px;flex:none}.project-meter #tempo,.project-meter #signature{height:36px;font-size:13px;font-weight:700}
+.mixer{display:flex;gap:14px;align-items:end;overflow-x:auto;padding:14px 8px 8px}.fader{display:flex;flex-direction:column;flex:none;width:78px;align-items:center;gap:10px;padding:12px 8px 8px;background:#f4f3eb;border:1px solid #c6c9bd;border-radius:10px;box-shadow:inset 0 0 0 1px #fff}.fader-slot{height:156px;width:44px;display:flex;align-items:center;justify-content:center}.fader input{width:156px;height:44px;margin:0;transform:rotate(-90deg);appearance:none;-webkit-appearance:none;background:transparent;accent-color:unset}.fader input::-webkit-slider-runnable-track{height:8px;background:#b7bbaf;border-radius:4px}.fader input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:36px;margin-top:-14px;border-radius:4px;border:1px solid #1d211c;background:var(--cap,#e25b3a)}.fader input::-moz-range-track{height:8px;background:#b7bbaf;border-radius:4px}.fader input::-moz-range-thumb{width:20px;height:36px;border:1px solid #1d211c;border-radius:4px;background:var(--cap,#e25b3a)}.fader b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;color:#2c3029;text-align:center}.fader.is-hot{border-color:#8d9a78}.fader.is-hot input{accent-color:#a93126}.fader.is-hot b{color:#a93126}
+#metroDialog{width:min(280px,86vw)}#metroDialog input[type=range]{width:100%;accent-color:#344534}#metroVolumeOut{display:block;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0 0}
 #live{display:flex;align-items:center;justify-content:flex-start;overflow:hidden}.live-tile{height:78%;flex:none}
-#barLabel{font-size:14px;font-variant-numeric:tabular-nums}#add{min-height:44px;background:transparent;border:1px solid #c9cdc0}
+#barLabel{font-size:14px;font-variant-numeric:tabular-nums}#add.ruler-add{min-height:44px;background:#e7e8df;border:0;border-bottom:1px solid #cccec3;border-radius:0}
 footer{background:#f9f9f2;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-.project{padding:16px 14px;font-weight:600;background:#ebece3}
+.project-row{display:flex;align-items:center;gap:8px;margin:10px 0}.project-row .project{flex:1;margin:0}.project-trash{flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:#e7e8df;display:grid;place-items:center}.project-trash svg{width:18px;height:18px}
+.export-range{display:flex;gap:10px;margin:0 0 14px}.export-range label{display:flex;align-items:center;gap:6px;flex:1}.export-range input{width:64px;margin:0;font:20px ui-monospace,monospace;padding:8px;border:1px solid #adb1a6;border-radius:8px;text-align:center}
 dialog[open]{animation:rise-in 160ms ease-out}
 @media(max-width:550px){dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}}
 @keyframes rise-in{from{opacity:0;transform:translateY(8px)}}
@@ -44,18 +51,25 @@ dialog[open]{animation:rise-in 160ms ease-out}
 .clip.is-selected{outline-color:currentColor}.clip canvas{height:80%}
 .lane #live{color:white;background:#a93126;border-color:#92352b}
 #exportOpen{margin-left:auto;min-height:44px;font-weight:600}.export-options{display:flex;gap:10px}.export-options button{flex:1}#exportFile{display:inline-block;border-radius:24px;padding:12px 20px;background:#344534;color:white;text-decoration:none}#exportFile[hidden]{display:none}#exportState:empty{display:none}
-</style><main id="app"></main><dialog id="tempoDialog" aria-labelledby="tempoTitle"><form id="tempoForm"><h2 id="tempoTitle">工程速度</h2><label for="tempoValue">速度（四分音符 BPM）</label><div class="stepper"><button type="button" id="slower" aria-label="降低 BPM">−</button><input id="tempoValue" type="number" inputmode="numeric" min="20" max="400" step="1" required><button type="button" id="faster" aria-label="增加 BPM">＋</button></div><button type="button" id="tap">跟着节奏点拍</button><p id="tapStatus" aria-live="polite">连续点拍测速</p><div class="row"><button type="button" id="cancelTempo">取消</button><button class="active">应用</button></div></form></dialog><dialog id="nameDialog" aria-labelledby="nameTitle"><form id="nameForm"><h2 id="nameTitle">修改工程名</h2><label for="nameValue">工程名</label><input id="nameValue" maxlength="80" required><div class="row"><button type="button" id="cancelName">取消</button><button class="active">保存</button></div></form></dialog><dialog id="exportDialog" aria-labelledby="exportTitle"><h2 id="exportTitle">导出工程</h2><div class="export-options"><button data-format="wav">WAV</button><button data-format="mp3">MP3</button></div><p id="exportState" role="status"></p><div class="row"><button id="closeExport">关闭</button><a id="exportFile" hidden>保存文件</a></div></dialog><script src="export.js" defer></script><script>
+</style><main id="app"></main><dialog id="tempoDialog" aria-labelledby="tempoTitle"><form id="tempoForm"><h2 id="tempoTitle">工程速度</h2><label for="tempoValue">速度（四分音符 BPM）</label><div class="stepper"><button type="button" id="slower" aria-label="降低 BPM">−</button><input id="tempoValue" type="number" inputmode="numeric" min="20" max="400" step="1" required><button type="button" id="faster" aria-label="增加 BPM">＋</button></div><button type="button" id="tap">跟着节奏点拍</button><p id="tapStatus" aria-live="polite">连续点拍测速</p><div class="row"><button type="button" id="cancelTempo">取消</button><button class="active">应用</button></div></form></dialog><dialog id="nameDialog" aria-labelledby="nameTitle"><form id="nameForm"><h2 id="nameTitle">修改工程名</h2><label id="nameLabel" for="nameValue">工程名</label><input id="nameValue" maxlength="80" required><div class="row"><button type="button" id="cancelName">取消</button><button class="active">保存</button></div></form></dialog><dialog id="metroDialog" aria-labelledby="metroTitle"><form id="metroForm"><h2 id="metroTitle">节拍器音量</h2><label for="metroVolume">音量</label><input id="metroVolume" type="range" min="0" max="100" value="50"><output id="metroVolumeOut">50</output><div class="row"><button type="button" id="closeMetro">完成</button></div></form></dialog><dialog id="exportDialog" aria-labelledby="exportTitle"><h2 id="exportTitle">导出工程</h2><div class="export-range"><label>从第 <input id="exportStart" type="number" min="1" step="1" value="1"> 小节</label><label>到第 <input id="exportEnd" type="number" min="1" step="1" value="1"> 小节</label></div><div class="export-options"><button data-format="wav">WAV</button><button data-format="mp3">MP3</button></div><p id="exportState" role="status"></p><div class="row"><button id="closeExport">关闭</button><a id="exportFile" hidden>保存文件</a></div></dialog><script src="export.js" defer></script><script>
 const app=document.querySelector('main'),saved=JSON.parse(localStorage.getItem('shiyin-prototype')||'[]');
-let page='home',project,bar=1,track=0,start=0,playing=false,origin=1,returnBar=1,resetReady=false,selected=false;
+let page='home',project,bar=1,track=0,start=0,playing=false,origin=1,returnBar=1,resetReady=false,selected=false,trackTrash=false,suppressClick=false;
 const duration=()=>Math.floor((Date.now()-start)/1000),clock=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':'),persist=()=>localStorage.setItem('shiyin-prototype',JSON.stringify(saved));
 const envelopes=new WeakMap();
 function displayPeak(linearPercent){return 10*Math.sqrt(linearPercent)}
+function waveBox(clip){
+  const span=clip.span||((clip.skip||0)+clip.len)||clip.len||1;
+  const skip=clip.skip||0;
+  const fullCss=Math.max(8,(span*2000/barMs())*54);
+  return {span,fullCss,skipCss:skip/span*fullCss};
+}
 function drawClip(canvas,clip){
   if(!clip.peaks?.length)return;
-  let levels=envelopes.get(clip);
-  if(!levels){
+  const box=waveBox(clip);
+  let cached=envelopes.get(clip);
+  if(!cached||cached.span!==box.span||cached.peaks!==clip.peaks.length){
     const step=Math.max(1,Math.ceil(clip.peaks.length/2048));
-    levels=new Float32Array(Math.ceil(clip.peaks.length/step));
+    const levels=new Float32Array(Math.ceil(clip.peaks.length/step));
     let maximum=0;
     clip.peaks.forEach((value,i)=>{
       const column=Math.floor(i/step);
@@ -66,19 +80,28 @@ function drawClip(canvas,clip){
     });
     const gain=Math.min(3,90/Math.max(1,maximum));
     for(let i=0;i<levels.length;i++)levels[i]*=gain;
-    envelopes.set(clip,levels);
+    cached={span:box.span,peaks:clip.peaks.length,levels};
+    envelopes.set(clip,cached);
   }
-  const cssWidth=Math.max(8,clipLength(clip)*54);
-  const columns=Math.min(levels.length,Math.max(1,Math.floor(cssWidth/2.8)));
-  canvas.width=columns*4;canvas.height=96;
-  const ctx=canvas.getContext('2d');
-  ctx.fillStyle=getComputedStyle(canvas).color;
-  for(let i=0;i<columns;i++){
-    let peak=0;
-    const end=Math.floor((i+1)*levels.length/columns);
-    for(let j=Math.floor(i*levels.length/columns);j<end;j++)peak=Math.max(peak,levels[j]);
-    drawPeak(ctx,i,peak);
+  const levels=cached.levels;
+  const columns=Math.max(1,Math.round(box.fullCss/3));
+  const stamp=box.span+':'+columns+':'+clip.peaks.length;
+  if(canvas.dataset.wave!==stamp){
+    canvas.dataset.wave=stamp;
+    canvas.width=columns*4;canvas.height=96;
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle=getComputedStyle(canvas).color;
+    for(let i=0;i<columns;i++){
+      let peak=0;
+      const end=Math.floor((i+1)*levels.length/columns);
+      for(let j=Math.floor(i*levels.length/columns);j<end;j++)peak=Math.max(peak,levels[j]);
+      drawPeak(ctx,i,peak);
+    }
   }
+  canvas.style.width=box.fullCss+'px';
+  canvas.style.marginLeft=(-box.skipCss)+'px';
+  canvas.style.height='80%';
 }
 function drawPeak(ctx,column,level){
   const height=Math.max(2,Math.min(92,level*.92));
@@ -87,20 +110,25 @@ function drawPeak(ctx,column,level){
   ctx.fill();
 }
 function openProject(p){resetReady=false;project=p;bar=returnBar=1;track=0;page='studio';selected=false;playing=false;render()}
-let session, busy=false, players=[], playbackVersion=0,playFrom=1,playBegin=null, frame=0;
+let session, busy=false, players=[], liveGains=[], playbackVersion=0,playFrom=1,playBegin=null, frame=0;
 function audioStore(method,key,blob){
   return new Promise((resolve,reject)=>{
     const request=indexedDB.open('shiyin-audio',1);
     request.onupgradeneeded=()=>request.result.createObjectStore('takes');
     request.onerror=()=>reject(request.error);
     request.onsuccess=()=>{
-      const db=request.result,tx=db.transaction('takes',method==='put'?'readwrite':'readonly');
-      const store=tx.objectStore('takes'),op=method==='put'?store.put(blob,key):store.get(key);
+      const db=request.result,tx=db.transaction('takes',method==='get'?'readonly':'readwrite');
+      const store=tx.objectStore('takes'),op=method==='put'?store.put(blob,key):method==='delete'?store.delete(key):store.get(key);
       tx.oncomplete=()=>{db.close();resolve(op.result)};
       tx.onabort=()=>{db.close();reject(tx.error)};
     };
   });
 }
+function level(value){const n=Number.isFinite(value)?value:100;return Math.min(1,Math.max(0,n/100))}
+function trackLevel(i){return level(project?.trackVolumes?.[i])}
+function metroLevel(){const value=project?.metroVolume;return level(Number.isFinite(value)?value:50)}
+function trackTitle(i){const name=project?.trackNames?.[i];return name&&String(name).trim()?String(name).trim():'轨 '+(i+1)}
+function forgetAudio(clips){for(const clip of clips) if(clip?.audio) audioStore('delete',clip.audio).catch(()=>{})}
 let clickContext, beatOrigin=0, lastBeat=-1;
 function prepareClicks(){
   clickContext ||= new AudioContext();
@@ -108,19 +136,24 @@ function prepareClicks(){
 }
 function tickMetronome(){
   if(playing&&playBegin===null)return;
-  if(!clickContext||page!=='studio'||(!playing&&!start)||!project.metro)return;
-  const [beats,unit]=signature();
+  if(page!=='studio'||(!playing&&!start)||!project.metro)return;
+  const [,unit]=signature();
   const beatMs=60000/bpm()*4/unit;
   const elapsed=performance.now()-beatOrigin;
   const beat=Math.floor((elapsed+70)/beatMs);
   if(beat<=lastBeat)return;
   lastBeat=beat;
-  const at=clickContext.currentTime+Math.max(0,(beat*beatMs-elapsed)/1000);
-  const osc=clickContext.createOscillator(),gain=clickContext.createGain();
-  osc.frequency.value=beat%beats===0?1200:850;
-  gain.gain.setValueAtTime(.12,at);gain.gain.exponentialRampToValueAtTime(.001,at+.04);
-  osc.connect(gain);gain.connect(clickContext.destination);osc.start(at);osc.stop(at+.045);
-  osc.onended=()=>{osc.disconnect();gain.disconnect()};
+  flashMetro(Math.max(0,beat*beatMs-elapsed));
+}
+function flashMetro(delay){
+  setTimeout(()=>{
+    if(page!=='studio'||!project?.metro||(!playing&&!start))return;
+    const button=document.getElementById('metro');
+    if(!button)return;
+    button.classList.remove('pulse');
+    void button.offsetWidth;
+    button.classList.add('pulse');
+  },delay);
 }
 let beatTimer;
 function syncBeatTimer(){
@@ -142,16 +175,18 @@ function stopPlayback(){
   clearInterval(beatTimer);playbackVersion++;playing=false;playBegin=null;cancelAnimationFrame(frame);
   for(const source of players){source.stop();source.disconnect()}
   players=[];
+  for(const node of liveGains) node.disconnect();
+  liveGains=[];
 }
 function extendTimeline(position){
   const ruler=app.querySelector('.ruler');
-  const current=ruler.children.length;
+  const current=ruler.querySelectorAll('[data-bar]').length;
   if(position+1<current)return;
   const count=Math.ceil(position)+8;
   let buttons='';
   for(let n=current+1;n<=count;n++)buttons+='<button data-bar="'+n+'">'+n+'</button>';
   ruler.insertAdjacentHTML('beforeend',buttons);
-  app.querySelector('.sheet').style.width='calc(var(--head) + '+count*54+'px)';
+  app.querySelector('.sheet').style.width=count*54+'px';
 }
 function advancePointer(){
   if(!playing)return;
@@ -164,7 +199,7 @@ function advancePointer(){
   if(previous!==Math.floor(bar)){
     app.querySelector('.ruler .on')?.classList.remove('on');
     app.querySelector('[data-bar="'+Math.floor(bar)+'"]')?.classList.add('on');
-    app.querySelector('#barLabel').textContent='第 '+Math.floor(bar)+' 小节';
+    const barLabel=app.querySelector('#barLabel');if(barLabel)barLabel.textContent='第 '+Math.floor(bar)+' 小节';
   }
   frame=requestAnimationFrame(advancePointer);
 }
@@ -173,21 +208,28 @@ async function playTracks(from){
   clickContext ||= new AudioContext();
   const ctx=clickContext;
   await ctx.resume();
-  const clips=project.tracks.flat().filter(c=>c.audio&&clipStart(c)+clipLength(c)>from);
-  const buffers=await Promise.all(clips.map(async clip=>{
+  const clips=[];
+  project.tracks.forEach((lane,t)=>{for(const clip of lane) if(clip.audio&&clipStart(clip)+clipLength(clip)>from) clips.push({clip,track:t})});
+  const buffers=await Promise.all(clips.map(async ({clip})=>{
     const blob=await audioStore('get',clip.audio);
     if(!blob)throw Error('录音文件缺失');
     return ctx.decodeAudioData(await blob.arrayBuffer());
   }));
   if(version!==playbackVersion)return;
+  const gains=project.tracks.map((_,i)=>{const node=ctx.createGain();node.gain.value=trackLevel(i);node.connect(ctx.destination);return node});
+  liveGains=gains;
   const now=ctx.currentTime,anchor=overdub?now-(performance.now()-session.begin)/1000:now+.03;
-  clips.forEach((clip,i)=>{
+  clips.forEach(({clip,track:t},i)=>{
     const begin=anchor+(clipStart(clip)-from)*barMs()/1000;
-    const offset=Math.max(0,now-begin);
-    if(offset>=buffers[i].duration)return;
+    const sync=Math.max(0,now-begin);
+    const skipSec=(clip.skip||0)*2,durSec=clip.len*2;
+    if(sync>=durSec)return;
+    const bufferOffset=Math.min(Math.max(0,buffers[i].duration-.02),skipSec+sync);
+    const remain=Math.min(durSec-sync,buffers[i].duration-bufferOffset);
+    if(remain<=.02)return;
     const source=ctx.createBufferSource();
-    source.buffer=buffers[i];source.connect(ctx.destination);
-    source.start(Math.max(now,begin),offset);players.push(source);
+    source.buffer=buffers[i];source.connect(gains[t]);
+    source.start(Math.max(now,begin),bufferOffset,remain);players.push(source);
   });
   if(!overdub){
     playBegin=anchor;
@@ -289,18 +331,43 @@ function displayName(name){return name.replace(/&/g,'&amp;').replace(/</g,'&lt;'
 function clipStart(c){return 1+(c.at-1)*2000/barMs()}
 function clipLength(c){return c.len*2000/barMs()}
 function end(){return Math.ceil(Math.max(1,...project.tracks.flat().map(c=>clipStart(c)+clipLength(c))))}
+function clipTrash(t,clips){
+  if(start||typeof selected!=='string')return '';
+  const [lane,index]=selected.split(',');
+  if(+lane!==t)return '';
+  const clip=clips[+index];
+  if(!clip)return '';
+  const left=(clipStart(clip)-1)*54+Math.max(12,clipLength(clip)*54)-26;
+  return '<button id="deleteClip" class="clip-trash" aria-label="删除片段" style="left:'+Math.max(0,left)+'px">'+trashIcon()+'</button>';
+}
+function clipEdges(t,clips){
+  if(start||typeof selected!=='string')return '';
+  const [lane,index]=selected.split(',');
+  if(+lane!==t)return '';
+  const clip=clips[+index];
+  if(!clip)return '';
+  const left=(clipStart(clip)-1)*54,width=Math.max(12,clipLength(clip)*54);
+  return '<button type="button" class="clip-edge left" data-edge="start" data-clip="'+t+','+index+'" aria-label="裁剪开头" style="left:'+left+'px"></button><button type="button" class="clip-edge right" data-edge="end" data-clip="'+t+','+index+'" aria-label="裁剪结尾" style="left:'+(left+Math.max(18,width-18))+'px"></button>';
+}
+function mixer(){
+  const caps=['#e25b3a','#3c7eab','#e0a106','#6d9448','#8d5eaa','#d06a2b','#2f8f8a','#c44b6e','#5c6bc0','#8d6e63'];
+  return '<div class="mixer" aria-label="混音">'+project.tracks.map((_,t)=>'<label class="fader'+(t===track?' is-hot':'')+'"><span class="fader-slot"><input data-fader="'+t+'" type="range" min="0" max="100" value="'+Math.round(trackLevel(t)*100)+'" aria-label="'+displayName(trackTitle(t))+' 音量" style="--cap:'+caps[t%caps.length]+'"></span><b>'+displayName(trackTitle(t))+'</b></label>').join('')+'</div>';
+}
+function trashIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M9 7V5h6v2M8 7l1 12h6l1-12"/></svg>'}
 function trackHeader(index){
   const active=index===track;
-  const state=active?(start?'● 录音中':'✓ 已选中'):'';
-  return '<button class="track-head" data-track="'+index+'" aria-pressed="'+active+'">轨 '+(index+1)+'<span>'+state+'</span></button>';
+  const armed=!start&&trackTrash===index;
+  const tone=active?(start?' live':' focus'):'';
+  const trash=armed&&project.tracks.length>1?'<button id="deleteTrack" class="track-trash" type="button" aria-label="删除轨道">'+trashIcon()+'</button>':'';
+  return '<div class="track-head'+tone+'" data-track="'+index+'"><button type="button" class="track-title'+(armed?' armed':'')+'" data-track="'+index+'" aria-pressed="'+active+'"><b>'+displayName(trackTitle(index))+'</b>'+(armed?'<em>改名</em>':(active&&start?'<span>● 录音中</span>':''))+'</button>'+trash+'</div>';
 }
-function render(){const previousGrid=app.querySelector('.grid'),left=previousGrid?.scrollLeft||0,top=previousGrid?.scrollTop||0;const home=page==='home',studio=page==='studio';
+function render(){const previousGrid=app.querySelector('.grid'),left=previousGrid?.scrollLeft||0,top=previousGrid?.scrollTop||0,previousSection=app.querySelector('section'),sectionTop=previousSection?.scrollTop||0;const home=page==='home',studio=page==='studio';
 app.dataset.recording=Boolean(start);
 let markup='<header><strong class="brand" role="img" aria-label="Pickup"><img src="pickup-mark.svg" width="24" height="30" alt="">ickup</strong>'+(studio&&!start?'<button id="exportOpen">导出</button>':'')+(!start?'<button id="nav">'+(home?'工程 ↗':'首页')+'</button>':(home?'':'<small>● 录音中</small>'))+'</header>';
 if(home){markup+='<section class="capture"><h1>'+(start?'录音中':'随手录')+'</h1><output>'+clock(start?duration():0)+'</output><canvas class="meter" width="256" height="64" aria-label="输入电平"></canvas><div class="dial"><button class="record" id="rec" aria-label="'+(start?'停止录音':'开始录音')+'">'+(start?'■':'录音')+'</button></div></section>'}
-else if(!studio){markup+='<section><h1>我的工程</h1>'+(saved.length?saved.map((p,i)=>'<button class="project" data-project="'+i+'">'+displayName(p.name)+'　·　'+p.tracks.length+' 轨</button>').join(''):'<p>暂无工程</p>')+'</section>'}
-else{const count=Math.max(12,end()+4,Math.ceil(bar)+4),rows=project.tracks.map((clips,t)=>'<div class="lane '+(t===track?(start?'live-track':'focus-track'):'')+'" data-track="'+t+'">'+trackHeader(t)+clips.map((c,i)=>'<button class="clip '+(selected===t+','+i?'is-selected':'')+'" aria-label="轨 '+(t+1)+' 的片段 '+(i+1)+'" data-clip="'+t+','+i+'" style="left:'+((clipStart(c)-1)*54)+'px;width:'+Math.max(12,clipLength(c)*54)+'px"><canvas></canvas></button>').join('')+(start&&t===track?'<div class="clip" id="live" style="left:'+((origin-1)*54)+'px"></div>':'')+'</div>').join('');
-markup+='<section><small><button id="tempo" '+(start?'disabled':'')+'>'+bpm()+' BPM</button>　<select id="signature" aria-label="拍号" '+(start?'disabled':'')+'>'+signatures.map(value=>'<option '+(value===(project.signature||'4/4')?'selected':'')+'>'+value+'</option>').join('')+'</select></small><h1><button id="rename" title="修改工程名" '+(start?'disabled':'')+'>'+displayName(project.name)+'</button></h1><div class="row"><b id="barLabel">第 '+Math.floor(bar)+' 小节</b><small class="'+(start?'live-label':'')+'">'+(start?'● 正在录制':'✓ 已选中')+' · 轨 '+(track+1)+'</small></div><div class="grid"><div class="sheet" style="width:calc(var(--head) + '+count*54+'px)"><div class="ruler">'+Array.from({length:count},(_,i)=>'<button data-bar="'+(i+1)+'" class="'+(i+1===Math.floor(bar)?'on':'')+'">'+(i+1)+'</button>').join('')+'</div>'+rows+'<i class="line" style="transform:translateX('+(bar-1)*54+'px)"></i></div></div><div class="row"><button id="add">＋ 新轨</button></div>' + '</section><footer><div class="transport"><button id="play" aria-label="'+(playing?'暂停':'播放')+'" title="'+(playing?'暂停':'播放')+'" '+(start?'disabled':'')+'><i class="'+(playing?'pause-icon':'play-icon')+'"></i></button><button id="stop" aria-label="'+(resetReady?'返回起点':'停止')+'" title="'+(resetReady?'返回起点':'停止')+'"><i class="stop-icon"></i></button></div><button id="rec" class="record mini" aria-label="'+(start?'结束录音':'录音')+'">'+(start?'■':'●')+'</button><button id="metro" aria-label="节拍器" title="节拍器" aria-pressed="'+Boolean(project.metro)+'" class="'+(project.metro?'active':'')+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 3h4l4 18H6zM8 17h8m-4-2 7-10"/><path d="m15.8 7.8 2 1.4" stroke-width="3"/></svg></button></footer>'}
+else if(!studio){markup+='<section><h1>我的工程</h1>'+(saved.length?saved.map((p,i)=>'<div class="project-row"><button class="project" data-project="'+i+'">'+displayName(p.name)+'　·　'+p.tracks.length+' 轨</button><button type="button" class="project-trash" data-delete-project="'+i+'" aria-label="删除'+displayName(p.name)+'">'+trashIcon()+'</button></div>').join(''):'<p>暂无工程</p>')+'</section>'}
+else{const count=Math.max(12,end()+4,Math.ceil(bar)+4),rows=project.tracks.map((clips,t)=>'<div class="lane '+(t===track?(start?'live-track':'focus-track'):'')+'" data-track="'+t+'">'+clips.map((c,i)=>'<button class="clip '+(selected===t+','+i?'is-selected':'')+'" aria-label="'+displayName(trackTitle(t))+' 的片段 '+(i+1)+'" data-clip="'+t+','+i+'" style="left:'+((clipStart(c)-1)*54)+'px;width:'+Math.max(12,clipLength(c)*54)+'px"><canvas></canvas></button>').join('')+clipEdges(t,clips)+clipTrash(t,clips)+(start&&t===track?'<div class="clip" id="live" style="left:'+((origin-1)*54)+'px"></div>':'')+'</div>').join('');
+markup+='<section><div class="project-bar"><button id="rename" title="修改工程名" '+(start?'disabled':'')+'>'+displayName(project.name)+'</button><div class="project-meter"><button id="tempo" '+(start?'disabled':'')+'>'+bpm()+' BPM</button><select id="signature" aria-label="拍号" '+(start?'disabled':'')+'>'+signatures.map(value=>'<option '+(value===(project.signature||'4/4')?'selected':'')+'>'+value+'</option>').join('')+'</select></div></div><div class="arrange"><div class="gutter"><button type="button" id="add" class="ruler-add" aria-label="添加轨道">轨道<span>＋</span></button>'+project.tracks.map((_,t)=>trackHeader(t)).join('')+'</div><div class="grid"><div class="sheet" style="width:'+count*54+'px"><div class="ruler">'+Array.from({length:count},(_,i)=>'<button data-bar="'+(i+1)+'" class="'+(i+1===Math.floor(bar)?'on':'')+'">'+(i+1)+'</button>').join('')+'</div>'+rows+'<i class="line" style="transform:translateX('+(bar-1)*54+'px)"></i></div></div></div>'+mixer()+'</section><footer><div class="transport"><button id="play" aria-label="'+(playing?'暂停':'播放')+'" title="'+(playing?'暂停':'播放')+'" '+(start?'disabled':'')+'><i class="'+(playing?'pause-icon':'play-icon')+'"></i></button><button id="stop" aria-label="'+(resetReady?'返回起点':'停止')+'" title="'+(resetReady?'返回起点':'停止')+'"><i class="stop-icon"></i></button></div><button id="rec" class="record mini" aria-label="'+(start?'结束录音':'录音')+'">'+(start?'■':'●')+'</button><button id="metro" aria-label="节拍器" title="节拍器" aria-pressed="'+Boolean(project.metro)+'" class="'+(project.metro?'active':'')+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 3h4l4 18H6zM8 17h8m-4-2 7-10"/><path d="m15.8 7.8 2 1.4" stroke-width="3"/></svg></button></footer>'}
 app.innerHTML=markup;
 if(home)drawMeter([]);
 if(studio){
@@ -308,7 +375,12 @@ if(studio){
     const [t,i]=clip.dataset.clip.split(',');
     drawClip(clip.firstElementChild,project.tracks[t][i]);
   }
-  const grid=app.querySelector('.grid');grid.scrollLeft=previousGrid?left:Math.max(0,(bar-1)*54+90-grid.clientWidth);grid.scrollTop=top}
+  const grid=app.querySelector('.grid'),gutter=app.querySelector('.gutter'),section=app.querySelector('section');
+  grid.scrollLeft=previousGrid?left:Math.max(0,(bar-1)*54+90-grid.clientWidth);grid.scrollTop=top;
+  if(gutter)gutter.scrollTop=top;
+  const follow=source=>{if(!source)return;const topNow=source.scrollTop;if(gutter&&gutter!==source)gutter.scrollTop=topNow;if(grid&&grid!==source)grid.scrollTop=topNow};
+  grid.onscroll=()=>follow(grid);if(gutter)gutter.onscroll=()=>follow(gutter);
+  if(section){section.scrollTop=sectionTop;requestAnimationFrame(()=>{if(section.isConnected)section.scrollTop=sectionTop})}}
 }
 const dialog=document.querySelector('#tempoDialog'),tempoValue=document.querySelector('#tempoValue'),tapStatus=document.querySelector('#tapStatus');
 let taps=[];
@@ -338,16 +410,28 @@ for(const [id,delta] of [['slower',-1],['faster',1]]){
     tempoValue.oninput();
   };
 }
-const nameDialog=document.querySelector('#nameDialog'),nameValue=document.querySelector('#nameValue');
+const nameDialog=document.querySelector('#nameDialog'),nameValue=document.querySelector('#nameValue'),nameTitle=document.querySelector('#nameTitle'),nameLabel=document.querySelector('#nameLabel');
+let naming='project';
 document.querySelector('#cancelName').onclick=()=>nameDialog.close();
 nameValue.oninput=()=>nameValue.setCustomValidity('');
 document.querySelector('#nameForm').onsubmit=e=>{
   e.preventDefault();
   const name=nameValue.value.trim();
-  if(!name){nameValue.setCustomValidity('请输入工程名');nameValue.reportValidity();return}
-  project.name=name;persist();nameDialog.close();render();
+  if(!name){nameValue.setCustomValidity(naming==='track'?'请输入轨名':'请输入工程名');nameValue.reportValidity();return}
+  if(naming==='track'){(project.trackNames||(project.trackNames=[]))[track]=name}
+  else project.name=name;
+  persist();nameDialog.close();render();
+};
+app.oninput=e=>{
+  if(busy||!project)return;
+  if(e.target.dataset.fader!==undefined){
+    const i=+e.target.dataset.fader;
+    (project.trackVolumes||(project.trackVolumes=[]))[i]=Number(e.target.value);
+    if(liveGains[i]) liveGains[i].gain.value=trackLevel(i);
+  }
 };
 app.onchange=e=>{
+  if(e.target.dataset.fader!==undefined&&!busy){persist();return}
   if(e.target.id!=='signature'||busy||start||!signatures.includes(e.target.value))return;
   const resume=playing;stopPlayback();
   const previous=barMs();
@@ -356,10 +440,17 @@ app.onchange=e=>{
   returnBar=1+(returnBar-1)*previous/barMs();
   persist();if(resume)beginPlayback();render();
 };
-app.onclick=async e=>{let b=e.target.closest('button,[data-track]');if(!b||busy||start&&b.id!=='rec'&&b.id!=='stop')return;
+app.onclick=async e=>{
+if(suppressClick){suppressClick=false;return}
+const outsideClip=selected&&!e.target.closest('.clip,.clip-edge,#deleteClip');
+if(outsideClip)selected=false;
+let b=e.target.closest('button,[data-track]');if(!b||busy||start&&b.id!=='rec'&&b.id!=='stop'){if(outsideClip)render();return}
 if(b.id==='exportOpen'){stopPlayback();render();openExport();return}
-if(b.id==='rename'){
-  nameValue.value=project.name;nameValue.setCustomValidity('');
+if(b.id==='rename'||b.id==='renameTrack'){
+  naming=b.id==='renameTrack'?'track':'project';
+  nameTitle.textContent=naming==='track'?'修改轨名':'修改工程名';
+  nameLabel.textContent=naming==='track'?'轨名':'工程名';
+  nameValue.value=naming==='track'?trackTitle(track):project.name;nameValue.setCustomValidity('');
   nameDialog.showModal();nameValue.select();return;
 }
 if(b.id==='tempo'){
@@ -375,14 +466,145 @@ if(b.id==='stop'){
   return;
 }
 if(b.id==='rec')return record();if(b.id==='nav'){page=page==='home'?'list':'home';stopPlayback()}
+if(b.dataset.deleteProject!==undefined){
+  const index=+b.dataset.deleteProject;
+  const removed=saved.splice(index,1)[0];
+  if(removed)forgetAudio(removed.tracks.flat());
+  if(project&&saved.indexOf(project)<0)project=null;
+  persist();render();return;
+}
 if(b.dataset.project!==undefined)return openProject(saved[+b.dataset.project]);
 if(b.dataset.bar){resetReady=false;const resume=playing;stopPlayback();bar=returnBar=+b.dataset.bar;if(resume)beginPlayback()}
 if(b.dataset.track!==undefined||b.dataset.clip){track=+(b.dataset.clip||b.dataset.track).split(',')[0];selected=b.dataset.clip||false}
-if(b.id==='add'){project.tracks.push([]);track=project.tracks.length-1;selected=false;persist()}
+if(b.classList.contains('track-title')&&trackTrash===+b.dataset.track){
+  naming='track';
+  nameTitle.textContent='修改轨名';nameLabel.textContent='轨名';
+  nameValue.value=trackTitle(track);nameValue.setCustomValidity('');
+  nameDialog.showModal();nameValue.select();return;
+}
+if(b.id==='deleteClip'&&typeof selected==='string'){
+  stopPlayback();
+  const [t,i]=selected.split(',').map(Number);
+  const clip=project.tracks[t]?.splice(i,1)[0];
+  selected=false;persist();if(clip) forgetAudio([clip]);
+}
+if(b.id==='deleteTrack'&&project.tracks.length>1){
+  stopPlayback();
+  const index=trackTrash===false?track:trackTrash;
+  const removed=project.tracks.splice(index,1)[0]||[];
+  project.trackNames?.splice(index,1);
+  project.trackVolumes?.splice(index,1);
+  track=Math.min(index,project.tracks.length-1);
+  trackTrash=false;selected=false;persist();forgetAudio(removed);
+}else trackTrash=false;
+if(b.id==='add'){project.tracks.push([]);if(project.trackNames) project.trackNames.push('');if(project.trackVolumes) project.trackVolumes.push(100);track=project.tracks.length-1;selected=false;persist()}
 if(b.id==='play'){
   if(playing){stopPlayback();resetReady=true}
   else beginPlayback()
 }
-if(b.id==='metro'){project.metro=!project.metro;if(project.metro)prepareClicks();syncBeatTimer();persist()}render();if(b.id==='add'){const grid=app.querySelector('.grid');grid.scrollTop=grid.scrollHeight}};
+if(b.id==='metro'){project.metro=!project.metro;if(project.metro)prepareClicks();syncBeatTimer();persist()}render();if(b.id==='add'){for(const node of app.querySelectorAll('.grid,.gutter'))node.scrollTop=node.scrollHeight}};
+const metroDialog=document.querySelector('#metroDialog'),metroValue=document.querySelector('#metroVolume'),metroOut=document.querySelector('#metroVolumeOut');
+function openMetroPopup(){
+  const value=Math.round(metroLevel()*100);
+  metroValue.value=value;metroOut.textContent=value;metroDialog.showModal();
+}
+metroValue.oninput=()=>{if(!project)return;project.metroVolume=Number(metroValue.value);metroOut.textContent=metroValue.value};
+metroValue.onchange=()=>{if(project)persist()};
+document.querySelector('#closeMetro').onclick=()=>metroDialog.close();
+let holdTimer=0;
+function pxToUnits(px){return px*barMs()/(54*2000)}
+function layoutClip(t,i){
+  const clip=project.tracks[t]?.[i],node=app.querySelector('.clip[data-clip="'+t+','+i+'"]');
+  if(!clip||!node)return;
+  const left=(clipStart(clip)-1)*54,width=Math.max(12,clipLength(clip)*54);
+  node.style.left=left+'px';node.style.width=width+'px';
+  const lane=node.parentElement,trash=lane.querySelector('#deleteClip');
+  if(trash)trash.style.left=Math.max(0,left+width-26)+'px';
+  lane.querySelectorAll('.clip-edge').forEach(edge=>{edge.style.left=(edge.dataset.edge==='start'?left:left+Math.max(18,width-18))+'px'});
+  drawClip(node.querySelector('canvas'),clip);
+  extendTimeline(clipStart(clip)+clipLength(clip));
+}
+function startClipGesture(mode,handle,e){
+  const [t,i]=handle.dataset.clip.split(',').map(Number),clip=project.tracks[t][i];
+  if(!clip.span)clip.span=(clip.skip||0)+clip.len;
+  const gesture={mode,t,i,pointer:e.pointerId,x:e.clientX,at:clip.at,len:clip.len,skip:clip.skip||0,span:clip.span};
+  const move=ev=>{
+    if(ev.pointerId!==gesture.pointer)return;
+    ev.preventDefault();
+    const delta=pxToUnits(ev.clientX-gesture.x),minLen=Math.max(.05,pxToUnits(24));
+    const item=project.tracks[gesture.t][gesture.i];
+    if(gesture.mode==='move')item.at=Math.max(1,gesture.at+delta);
+    else if(gesture.mode==='start'){
+      let change=Math.max(delta,-gesture.skip,1-gesture.at);
+      change=Math.min(change,gesture.len-minLen);
+      item.skip=gesture.skip+change;item.len=gesture.len-change;item.at=gesture.at+change;
+    }else item.len=Math.min(gesture.span-gesture.skip,Math.max(minLen,gesture.len+delta));
+    layoutClip(gesture.t,gesture.i);
+  };
+  const finish=ev=>{
+    if(ev.pointerId!==gesture.pointer)return;
+    app.removeEventListener('pointermove',move);
+    app.removeEventListener('pointerup',finish);
+    app.removeEventListener('pointercancel',finish);
+    persist();render();
+  };
+  app.addEventListener('pointermove',move,{passive:false});
+  app.addEventListener('pointerup',finish);
+  app.addEventListener('pointercancel',finish);
+}
+function armClipMove(clipButton,e){
+  const x=e.clientX,y=e.clientY,pointer=e.pointerId;
+  let armed=false;
+  const timer=setTimeout(()=>{
+    armed=true;suppressClick=true;setTimeout(()=>{suppressClick=false},700);
+    selected=clipButton.dataset.clip;track=+selected.split(',')[0];
+    startClipGesture('move',clipButton,e);
+  },480);
+  const move=ev=>{if(ev.pointerId===pointer&&!armed&&Math.hypot(ev.clientX-x,ev.clientY-y)>12)clearTimeout(timer)};
+  const finish=ev=>{
+    if(ev.pointerId!==pointer)return;
+    clearTimeout(timer);
+    app.removeEventListener('pointermove',move);
+    app.removeEventListener('pointerup',finish);
+    app.removeEventListener('pointercancel',finish);
+  };
+  app.addEventListener('pointermove',move);
+  app.addEventListener('pointerup',finish);
+  app.addEventListener('pointercancel',finish);
+}
+app.addEventListener('pointerdown',e=>{
+  if(busy)return;
+  const edge=e.target.closest('.clip-edge');
+  const clipButton=edge?null:e.target.closest('.clip[data-clip]');
+  if((edge||clipButton)&&!start){
+    if(playing)stopPlayback();
+    if(edge){e.preventDefault();suppressClick=true;startClipGesture(edge.dataset.edge==='end'?'end':'start',edge,e);return}
+    armClipMove(clipButton,e);return;
+  }
+  const title=e.target.closest('.track-title');
+  const metro=e.target.closest('#metro');
+  if(!title&&!metro)return;
+  if(title&&(start||!project))return;
+  const x=e.clientX,y=e.clientY,pointer=e.pointerId;
+  const move=ev=>{if(ev.pointerId===pointer&&Math.hypot(ev.clientX-x,ev.clientY-y)>14){clearTimeout(holdTimer);holdTimer=0}};
+  const end=ev=>{
+    if(ev.pointerId!==pointer)return;
+    app.removeEventListener('pointermove',move);
+    app.removeEventListener('pointerup',end);
+    app.removeEventListener('pointercancel',end);
+    clearTimeout(holdTimer);holdTimer=0;
+  };
+  clearTimeout(holdTimer);
+  app.addEventListener('pointermove',move);
+  app.addEventListener('pointerup',end);
+  app.addEventListener('pointercancel',end);
+  holdTimer=setTimeout(()=>{
+    holdTimer=0;
+    suppressClick=true;
+    setTimeout(()=>{suppressClick=false},500);
+    if(title){trackTrash=+title.dataset.track;track=trackTrash;render()}
+    else openMetroPopup();
+  },480);
+});
 render();
 </script></html>
