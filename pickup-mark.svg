@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30">
+  <style>:root:target path{fill:#edeef4}</style>
   <title>Pickup</title>
   <path fill="#232521" fill-rule="evenodd" d="M1 0h11.5C19.6 0 23 4.1 23 10s-3.9 10-10.5 10H8v10H1z M8 5v10h4.4c3.1 0 5.1-1.9 5.1-5s-2-5-5.1-5z"/>
   <circle cx="12.4" cy="10" r="2.8" fill="#ec4a37"/>
